@@ -30,6 +30,8 @@ Rest Assured generates wrapper classes from the project's `swagger.json` file.
 ### Swagger
 - https://swagger.io/
 - https://swagger.io/tools/open-source/getting-started/
+- https://www.openapis.org/
+
 
 ### Tools
 - https://junit.org/junit5/
@@ -49,6 +51,12 @@ Rest Assured generates wrapper classes from the project's `swagger.json` file.
 - http://thucydides.info/docs/articles/an-introduction-to-serenity-bdd-with-cucumber.html
 - https://docs.cucumber.io/installation/java/
 
+### Testing Pyramid
+- https://martinfowler.com/bliki/TestPyramid.html
+- https://martinfowler.com/articles/practical-test-pyramid.html
+- https://medium.com/@timothy.cochran/test-pyramid-the-key-to-good-automated-test-strategy-9f3d7e3c02d5
+- https://willowtreeapps.com/ideas/test-early-test-often-automation-testing-with-the-test-pyramid
+
 ### Tips and Best Practice
 - https://smartbear.com/learn/automated-testing/best-practices-for-automation/
 - https://saucelabs.com/blog/test-automation-best-practices
@@ -60,3 +68,23 @@ Rest Assured generates wrapper classes from the project's `swagger.json` file.
 - https://techbeacon.com/app-dev-testing/efficient-api-testing-how-get-started-rest-assured
 - https://www.journaldev.com/21501/rest-assured-tutorial
 - https://dzone.com/articles/testing-rest-apis-with-rest-assured-1
+- https://martinfowler.com/articles/enterpriseREST.html
+- https://martinfowler.com/articles/mocksArentStubs.html
+
+
+### RESTful APIs
+- https://blog.mwaysolutions.com/2014/06/05/10-best-practices-for-better-restful-api/
+- https://medium.com/hashmapinc/rest-good-practices-for-api-design-881439796dc9
+- https://docs.microsoft.com/en-us/azure/architecture/best-practices/api-design
+- https://github.com/katopz/best-practices/blob/master/best-practices-for-building-a-microservice-architecture.md
+- https://swagger.io/blog/api-design/api-design-best-practices/
+- https://swagger.io/blog/api-documentation/best-practices-in-api-documentation/
+- https://swagger.io/resources/articles/best-practices-in-api-governance/
+- https://martinfowler.com/articles/richardsonMaturityModel.html
+
+
+
+
+
+
+

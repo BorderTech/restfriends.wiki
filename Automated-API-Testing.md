@@ -4,7 +4,7 @@
 Project API must have a `swagger.json` definition. The `swagger.json` can be created manually (eg Swagger HUB) or generated from java classes annotated with `jax-rs`.
 
 ### Swagger and OpenAPI
-`Swagger` which is now known as `OpenAPI` is the industry standard fore defining REST APIs.  Automated testing tools depend on APIs being definied in swagger to auto generate code.
+`Swagger` which is now known as `OpenAPI` is the industry standard for defining REST APIs.  Automated testing tools depend on APIs being defined in swagger to auto generate code.
 
 
 ### Java Maven Project and `swagger`
@@ -15,7 +15,7 @@ Project API must have a `swagger.json` definition. The `swagger.json` can be cre
 
 TODO - Provide snippets of `maven` and `code samples`.
 
-## RestAssured
+## Rest Assured
 REST Assured is a Java Domain Specific Language API for simplifying testing of RESTful web services. REST Assured API can be used to invoke REST web services and match response content to test them.
 
 Rest Assured generates wrapper classes from the project's `swagger.json` file.
@@ -60,10 +60,3 @@ Rest Assured generates wrapper classes from the project's `swagger.json` file.
 - https://techbeacon.com/app-dev-testing/efficient-api-testing-how-get-started-rest-assured
 - https://www.journaldev.com/21501/rest-assured-tutorial
 - https://dzone.com/articles/testing-rest-apis-with-rest-assured-1
-
-
-
-
-
-
-

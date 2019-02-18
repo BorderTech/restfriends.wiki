@@ -32,18 +32,11 @@ Rest Assured generates wrapper classes from the project's `swagger.json` file.
 - https://swagger.io/tools/open-source/getting-started/
 - https://www.openapis.org/
 
-
-### Tools
-- https://junit.org/junit5/
+### Automation Tools
 - http://rest-assured.io/
 - https://www.soapui.org/
 - https://www.getpostman.com/
-
-### jax-rs
-- https://dzone.com/articles/an-introduction-to-jax-rs-annotations-part-1
-- https://examples.javacodegeeks.com/enterprise-java/rest/jax-rs-annotations-explained/
-- https://www.javatpoint.com/jax-rs-annotations-example
-- https://github.com/swagger-api/swagger-core/wiki/Swagger-Core-JAX-RS-Project-Setup-1.5.X
+- https://junit.org/junit5/
 
 ### BDD, Cucumber, Serenity
 - https://cucumber.io/
@@ -57,7 +50,7 @@ Rest Assured generates wrapper classes from the project's `swagger.json` file.
 - https://medium.com/@timothy.cochran/test-pyramid-the-key-to-good-automated-test-strategy-9f3d7e3c02d5
 - https://willowtreeapps.com/ideas/test-early-test-often-automation-testing-with-the-test-pyramid
 
-### Tips and Best Practice
+### Automation Best Practice
 - https://smartbear.com/learn/automated-testing/best-practices-for-automation/
 - https://saucelabs.com/blog/test-automation-best-practices
 - https://www.blazemeter.com/blog/top-15-ui-test-automation-best-practices-you-should-follow
@@ -72,7 +65,7 @@ Rest Assured generates wrapper classes from the project's `swagger.json` file.
 - https://martinfowler.com/articles/mocksArentStubs.html
 
 
-### RESTful APIs
+### RESTful APIs Best Practice
 - https://blog.mwaysolutions.com/2014/06/05/10-best-practices-for-better-restful-api/
 - https://medium.com/hashmapinc/rest-good-practices-for-api-design-881439796dc9
 - https://docs.microsoft.com/en-us/azure/architecture/best-practices/api-design
@@ -82,7 +75,11 @@ Rest Assured generates wrapper classes from the project's `swagger.json` file.
 - https://swagger.io/resources/articles/best-practices-in-api-governance/
 - https://martinfowler.com/articles/richardsonMaturityModel.html
 
-
+### jax-rs
+- https://dzone.com/articles/an-introduction-to-jax-rs-annotations-part-1
+- https://examples.javacodegeeks.com/enterprise-java/rest/jax-rs-annotations-explained/
+- https://www.javatpoint.com/jax-rs-annotations-example
+- https://github.com/swagger-api/swagger-core/wiki/Swagger-Core-JAX-RS-Project-Setup-1.5.X
 
 
 

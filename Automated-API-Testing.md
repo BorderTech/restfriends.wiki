@@ -7,21 +7,24 @@ Project API must have a `swagger.json` definition. The `swagger.josn` can be cre
 `swagger` which is now known as `OpenAPI` is the industry standard fore defining REST APIs.  Automated testing tools depend on APIs being definied in swagger to auto generate code.
 
 
-### Java Maven Modules that use `swagger`
-- Maven module (eg `my-api`) with java interfaces 
-- Maven module (eg `my-api-rest`) that annotates teh interface with `jax-rs` and generated the `swagger`.
-- Maven module (eg `my-api-rest-client`) that generates the client REST code from the generated `swagger.json`
-- Maven module (eg `my-api-rest-server`) that setups the concrete classes for the REST API (eg jersey).
+### Java Maven Project and `swagger`
+- `my-api` module with java interfaces 
+- `my-api-rest` module that annotates teh interface with `jax-rs` and generated the `swagger`.
+- `my-api-rest-client` module that generates the client REST code from the generated `swagger.json`
+- `my-api-rest-server` module that setups the concrete classes for the REST API (eg jersey).
 
 TODO - Provide snippets of `maven` and `code samples`.
 
 ## RestAssured
 REST Assured is a Java Domain Specific Language API for simplifying testing of RESTful web services. REST Assured API can be used to invoke REST web services and match response content to test them.
 
-`Restassured` provides generated wrapper classes for testing APIs. The generated code is derived from the project's `swagger.json` file. This makes writing unit tests (eg JUNIT) that call REST services very easy and testing for appropaite the response codes and body content.
+Rest Assured generates wrapper classes from the project's `swagger.json` file.
 
-`Restassured` is designed to fit nicely into `BDD` testing and `Cucumber`.
+`Rest Assured` is designed to integrate with `BDD` testing tools like `Cucumber`.
 
+## SOAPUI
+
+## Postman
 
 ## References
 - https://swagger.io/
@@ -31,7 +34,6 @@ REST Assured is a Java Domain Specific Language API for simplifying testing of R
 - https://junit.org/junit5/
 - https://cucumber.io/
 - http://thucydides.info/docs/articles/an-introduction-to-serenity-bdd-with-cucumber.html
-- https://docs.cucumber.io/installation/java/
 - https://docs.cucumber.io/installation/java/
 - https://www.soapui.org/
 - https://www.getpostman.com/

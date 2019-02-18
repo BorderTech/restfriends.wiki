@@ -1,10 +1,10 @@
 # Automated API Testing Guidelines
 
 ## Prerequisites
-Project API must have a `swagger.json` definition. The `swagger.josn` can be created manually (eg Swagger HUB) or generated from java classes annotated with `jax-rs`.
+Project API must have a `swagger.json` definition. The `swagger.json` can be created manually (eg Swagger HUB) or generated from java classes annotated with `jax-rs`.
 
 ### Swagger and OpenAPI
-`swagger` which is now known as `OpenAPI` is the industry standard fore defining REST APIs.  Automated testing tools depend on APIs being definied in swagger to auto generate code.
+`Swagger` which is now known as `OpenAPI` is the industry standard fore defining REST APIs.  Automated testing tools depend on APIs being definied in swagger to auto generate code.
 
 
 ### Java Maven Project and `swagger`
@@ -27,16 +27,41 @@ Rest Assured generates wrapper classes from the project's `swagger.json` file.
 ## Postman
 
 ## References
+### Swagger
 - https://swagger.io/
-- http://rest-assured.io/
-- https://techbeacon.com/app-dev-testing/how-perform-api-testing-rest-assured
-- https://www.journaldev.com/21501/rest-assured-tutorial
+- https://swagger.io/tools/open-source/getting-started/
+
+### Tools
 - https://junit.org/junit5/
-- https://cucumber.io/
-- http://thucydides.info/docs/articles/an-introduction-to-serenity-bdd-with-cucumber.html
-- https://docs.cucumber.io/installation/java/
+- http://rest-assured.io/
 - https://www.soapui.org/
 - https://www.getpostman.com/
+
+### jax-rs
+- https://dzone.com/articles/an-introduction-to-jax-rs-annotations-part-1
+- https://examples.javacodegeeks.com/enterprise-java/rest/jax-rs-annotations-explained/
+- https://www.javatpoint.com/jax-rs-annotations-example
+- https://github.com/swagger-api/swagger-core/wiki/Swagger-Core-JAX-RS-Project-Setup-1.5.X
+
+### BDD, Cucumber, Serenity
+- https://cucumber.io/
+- http://www.thucydides.info/#/
+- http://thucydides.info/docs/articles/an-introduction-to-serenity-bdd-with-cucumber.html
+- https://docs.cucumber.io/installation/java/
+
+### Tips and Best Practice
+- https://smartbear.com/learn/automated-testing/best-practices-for-automation/
+- https://saucelabs.com/blog/test-automation-best-practices
+- https://www.blazemeter.com/blog/top-15-ui-test-automation-best-practices-you-should-follow
+- https://www.testingexcellence.com/best-practices-for-continuous-testing-in-agile/
+- https://www.testingexcellence.com/bdd-guidelines-best-practices/
+- https://www.blazemeter.com/blog/qa-automation-pipeline-learn-how-to-build-your-own
+- https://techbeacon.com/app-dev-testing/how-perform-api-testing-rest-assured
+- https://techbeacon.com/app-dev-testing/efficient-api-testing-how-get-started-rest-assured
+- https://www.journaldev.com/21501/rest-assured-tutorial
+- https://dzone.com/articles/testing-rest-apis-with-rest-assured-1
+
+
 
 
 

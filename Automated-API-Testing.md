@@ -1,15 +1,40 @@
 # Automated API Testing Guidelines
 
-## Prerequisites
-Project API must have a [swagger.json](https://swagger.io/) definition. The `swagger.json` can be created manually (eg [Swagger HUB](https://swagger.io/tools/swaggerhub/)) or generated from java classes annotated with `jax-rs`.
+Below is a summary of how [REST Assured](http://rest-assured.io/), [SoapUI](https://www.soapui.org/) and [Postman](https://www.getpostman.com/) can be used for automated API testing.
 
-### Swagger and OpenAPI
-`Swagger` which is now known as `OpenAPI` is the industry standard for defining REST APIs.  Automated testing tools depend on APIs being defined in swagger to auto generate code.
+## Prerequisites
+Project API must have a [swagger.json](https://swagger.io/) definition. `Swagger` which is now known as `OpenAPI` is the industry standard for defining REST APIs.  Automated testing tools depend on APIs being defined in swagger to auto generate code. The `swagger.json` must be a project artifact or generated in the build from `jax-rs` annotated classes.
+
+## Maven, junit and Automated testing
+
+API tests must be included in the automated build of an application. A typical API junit would include the starting and stopping of a local instance of the application API. This local instance is then used as the endpoint for the API unit tests.
+
+```
+public class ApiProjectTests {
+
+    @BeforeClass
+    public static void startTomcat() throws Exception {
+        // Launch LOCAL Test server
+        LdeLauncher.launchServer(false);
+    }
+
+    @AfterClass
+    public static void closeTomcat() throws Exception {
+        LdeLauncher.stopServer();
+    }
+
+    @Test
+    public void testAPI() {
+      // Rest Assured, SOAPUI Tests go here....
+    }
+
+}
+```
 
 ## Rest Assured
 [REST Assured](http://rest-assured.io/) is a Java Domain Specific Language API for simplifying testing of RESTful web services. REST Assured API can be used to invoke REST web services and match response content to test them.
 
-You can easily use REST Assured to validate interesting things from the response:
+You can easily use REST Assured to validate the response:
 ```
 @Test
 public void test_client_resource_returns_200_with_expected_id() {
@@ -27,31 +52,20 @@ Rest Assured plugins can be used to generate wrapper classes from the project's 
 
 Refer to [Getting started](https://github.com/rest-assured/rest-assured/wiki/GettingStarted), [Usage Guide](https://github.com/rest-assured/rest-assured/wiki/Usage), [Rest Assured and Cucumber](https://www.baeldung.com/cucumber-rest-api-testing)
 
-## SOAPUI
+## SoapUI
 [SoapUI](https://www.soapui.org/) is an API Testing Tool that provides the ability to do functional, load, security and compliance tests.
 
-SOAPUI is traditionally used via its desktop IDE. The IDE allows you to import a `swagger.json` file into a `Project` and then create specific `test suites` and `test steps`. The project file created by the IDE can be put under source control and used in automated testing. SOAPUI projects can be run via `ant` and `maven`. Projects can also be created manually via java code. The manually generated project file can also be used in the IDE.
+SoapUI is traditionally used via its desktop IDE. The IDE allows you to import a `swagger.json` file into a `Project` and then create specific `test suites` and `test steps`. The project file created by the IDE can be put under source control and used in automated testing. SoapUI projects can be run via `ant` and `maven`. Projects can also be created manually via java code. The manually generated project file can also be used in the IDE.
 
-SOAPUI does not play as nicely with BDD and Cucumber as Rest Assured. However, SOAPUI tests can still be used in the `glue` code for a `feature`.
+SoapUI does not play as nicely with BDD and Cucumber as Rest Assured. However, SoapUI tests can still be used in the `glue` code for a `feature`.
 
-### Run SOAPUI via junit
+When using SoapUI as the automated test tool, it is important the SoapUI project file is maintained and updated in the project source. If testers use the SoapUI Ide and not update the project file under source control, then all the benefits of automated testing are lost.
 
-A junit runner can be used to run a SOAPUI project.
+### Run SoapUI via junit
+
+A junit runner can be used to run a SoapUI project. 
 
 ```
-public class SoapUiIdeProjectApiTest {
-
-    @BeforeClass
-    public static void startTomcat() throws Exception {
-        // Launch LOCAL Test server
-        LdeLauncher.launchServer(false);
-    }
-
-    @AfterClass
-    public static void closeTomcat() throws Exception {
-        LdeLauncher.stopServer();
-    }
-
     @Test
     public void runSoapProject() throws Exception {
         // Check override
@@ -65,13 +79,12 @@ public class SoapUiIdeProjectApiTest {
         runner.setOutputFolder("target/soapui");
         runner.run();
     }
-
 }
 ```
 
-### Run SOAPUI via maven plugin
+### Run SoapUI via maven plugin
 
-A SOAPUI project file can be run via a maven plugin pointing to a particular end point.
+A SoapUI project file can be run via a maven plugin pointing to a particular end point. Before running these tests, a local instance of the Application API must be available. This can be handled a lot more easily using the junit runners.
 
 ```
 <plugin>
@@ -93,9 +106,9 @@ A SOAPUI project file can be run via a maven plugin pointing to a particular end
 </plugin>
 ```
 
-### Manually create SOAPUI Project
+### Manually create SoapUI Project
 
-Sample code on creating a SOPAUI project manually.
+Sample code on creating a SoapUI project manually. Below is a typical example of starting a local instance of the application API and running the manual SoapUI tests.
 
 ```
 public class SoapUiManualProjectApiTest {
@@ -178,10 +191,10 @@ TODO - Provide snippets of `maven` and `code samples`.
 - [Rest Assured and Cucumber](https://www.baeldung.com/cucumber-rest-api-testing)
 
 ### SOAPUI
+- [SOAPUI and junit](https://www.soapui.org/test-automation/junit/junit-integration.html)
 - [Getting started](https://www.soapui.org/soapui-101-beginners-guide-api-testing.html)
 - [Overview](https://smartbear.com/product/ready-api/soapui/overview/)
 - [SOAPUI and BDD](https://selenium-qa.com/2018/03/23/soapui-with-bdd-cucumber/)
-- [SOAPUI and junit](https://www.soapui.org/test-automation/junit/junit-integration.html)
 
 ### BDD, Cucumber, Serenity
 - https://cucumber.io/

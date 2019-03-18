@@ -21,24 +21,22 @@ public void test_client_resource_returns_200_with_expected_id() {
 }
 ```
 
-`Rest Assured` is designed to integrate with `BDD` testing tools like `Cucumber`.
+Rest Assured is designed to integrate with BDD testing tools like Cucumber.
 
-`Rest Assured` plugins can be used to generate wrapper classes from the project's `swagger.json` file which simplifies even further invoking a REST service.
+Rest Assured plugins can be used to generate wrapper classes from the project's `swagger.json` file which simplifies even further invoking a REST service.
 
 Refer to [Getting started](https://github.com/rest-assured/rest-assured/wiki/GettingStarted), [Usage Guide](https://github.com/rest-assured/rest-assured/wiki/Usage), [Rest Assured and Cucumber](https://www.baeldung.com/cucumber-rest-api-testing)
 
 ## SOAPUI
 [SoapUI](https://www.soapui.org/) is an API Testing Tool that provides the ability to do functional, load, security and compliance tests.
 
-`SOAPUI` is traditionally used via its desktop IDE. The IDE allows you to import a `swagger` file into a `Project` and then create specific `test suites` and `test steps`. The `SOAPUI` project file created by the IDE can be put under source control and used in automated testing. SOAPUI projects can be run via `ant` and `maven`.
+SOAPUI is traditionally used via its desktop IDE. The IDE allows you to import a `swagger.json` file into a `Project` and then create specific `test suites` and `test steps`. The project file created by the IDE can be put under source control and used in automated testing. SOAPUI projects can be run via `ant` and `maven`. Projects can also be created manually via java code. The manually generated project file can also be used in the IDE.
 
-`SOAPUI` projects can also be created manually via java code. The manually generated project file can also be used in the IDE.
+SOAPUI does not play as nicely with BDD and Cucumber as Rest Assured. However, SOAPUI tests can still be used in the `glue` code for a `feature`.
 
-`SOAPUI` does not play as nicely with `BDD` and `Cucumber` as `Rest Assured`. However, `SOAPUI` tests can still be used in the `glue` code for a `feature`.
+### Run SOAPUI via junit
 
-### Run SOAPUI via JUNIT
-
-A JUNIT runner can be used to run a SOAPUI project.
+A junit runner can be used to run a SOAPUI project.
 
 ```
 public class SoapUiIdeProjectApiTest {
@@ -47,12 +45,6 @@ public class SoapUiIdeProjectApiTest {
     public static void startTomcat() throws Exception {
         // Launch LOCAL Test server
         LdeLauncher.launchServer(false);
-    }
-
-    @Before
-    @After
-    public void cleanData() {
-        MockDataUtil.resetData();
     }
 
     @AfterClass
@@ -118,12 +110,6 @@ public class SoapUiManualProjectApiTest {
         String baseUrl = Config.getInstance().getString("av.test.api.base.url", LdeLauncher.getProvider().getBaseUrl());
         // Setup SOAPUI Project
         SoapUiUtil.initProject(baseUrl, JSON_URL);
-    }
-
-    @Before
-    @After
-    public void cleanData() {
-        MockDataUtil.resetData();
     }
 
     @AfterClass

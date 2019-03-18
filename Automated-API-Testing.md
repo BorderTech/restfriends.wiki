@@ -55,7 +55,7 @@ Refer to [Getting started](https://github.com/rest-assured/rest-assured/wiki/Get
 ## SoapUI
 [SoapUI](https://www.soapui.org/) is an API Testing Tool that provides the ability to do functional, load, security and compliance tests.
 
-SoapUI is traditionally used via its desktop IDE. The IDE allows you to import a `swagger.json` file into a `Project` and then create specific `test suites` and `test steps`. The project file created by the IDE can be put under source control and used in automated testing. SoapUI projects can be run via `ant` and `maven`. Projects can also be created manually via java code. The manually generated project file can also be used in the IDE.
+SoapUI is traditionally used via its desktop IDE. The IDE allows you to import a `swagger.json` file into a `Project` and then create specific `test suites` and `test steps` for an API. The project file created by the IDE can be put under source control and used in automated testing. SoapUI projects can be run via `ant` and `maven`. Projects can also be created manually via java code. The manually generated project file can also be used in the IDE.
 
 SoapUI does not play as nicely with BDD and Cucumber as Rest Assured. However, SoapUI tests can still be used in the `glue` code for a `feature`.
 

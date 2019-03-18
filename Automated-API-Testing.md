@@ -1,31 +1,44 @@
 # Automated API Testing Guidelines
 
 ## Prerequisites
-Project API must have a `swagger.json` definition. The `swagger.json` can be created manually (eg Swagger HUB) or generated from java classes annotated with `jax-rs`.
+Project API must have a [swagger.json](https://swagger.io/) definition. The `swagger.json` can be created manually (eg [Swagger HUB](https://swagger.io/tools/swaggerhub/)) or generated from java classes annotated with `jax-rs`.
 
 ### Swagger and OpenAPI
 `Swagger` which is now known as `OpenAPI` is the industry standard for defining REST APIs.  Automated testing tools depend on APIs being defined in swagger to auto generate code.
 
-
-### Java Maven Project and `swagger`
-- `my-api` module with java interfaces 
-- `my-api-rest` module that annotates teh interface with `jax-rs` and generated the `swagger`.
-- `my-api-rest-client` module that generates the client REST code from the generated `swagger.json`
-- `my-api-rest-server` module that setups the concrete classes for the REST API (eg jersey).
-
-TODO - Provide snippets of `maven` and `code samples`.
-
 ## Rest Assured
-REST Assured is a Java Domain Specific Language API for simplifying testing of RESTful web services. REST Assured API can be used to invoke REST web services and match response content to test them.
+[REST Assured](http://rest-assured.io/) is a Java Domain Specific Language API for simplifying testing of RESTful web services. REST Assured API can be used to invoke REST web services and match response content to test them.
 
-Rest Assured generates wrapper classes from the project's `swagger.json` file.
+You can easily use REST Assured to validate interesting things from the response:
+```
+@Test
+public void test_client_resource_returns_200_with_expected_id() {
+    when().
+            get("/clients/{id}", 6).
+    then().
+            statusCode(200).
+            body("client.clientId", equalTo(6));
+}
+```
 
 `Rest Assured` is designed to integrate with `BDD` testing tools like `Cucumber`.
+
+`Rest Assured` plugins can be used to generate wrapper classes from the project's `swagger.json` file which simplifies even further invoking a REST service.
+
+Refer to [Getting started](https://github.com/rest-assured/rest-assured/wiki/GettingStarted), [Usage Guide](https://github.com/rest-assured/rest-assured/wiki/Usage), [Rest Assured and Cucumber](https://www.baeldung.com/cucumber-rest-api-testing)
 
 ## SOAPUI
 
 ## Postman
 
+## Java maven project and swagger
+Example project structure with API defined in a java module using `jax-rs` annotations:-
+- `my-api` module with java interfaces 
+- `my-api-rest` module that annotates thd interface with `jax-rs` and generated the `swagger`.
+- `my-api-rest-client` module that generates the client REST code from the generated `swagger.json`
+- `my-api-rest-server` module that setups the concrete classes for the REST API (eg jersey).
+
+TODO - Provide snippets of `maven` and `code samples`.
 ## References
 ### Swagger
 - https://swagger.io/
@@ -37,6 +50,11 @@ Rest Assured generates wrapper classes from the project's `swagger.json` file.
 - https://www.soapui.org/
 - https://www.getpostman.com/
 - https://junit.org/junit5/
+
+### Rest Assured
+- [Getting started](https://github.com/rest-assured/rest-assured/wiki/GettingStarted)
+- [Usage Guide](https://github.com/rest-assured/rest-assured/wiki/Usage)
+- [Rest Assured and Cucumber](https://www.baeldung.com/cucumber-rest-api-testing)
 
 ### BDD, Cucumber, Serenity
 - https://cucumber.io/
@@ -80,6 +98,7 @@ Rest Assured generates wrapper classes from the project's `swagger.json` file.
 - https://examples.javacodegeeks.com/enterprise-java/rest/jax-rs-annotations-explained/
 - https://www.javatpoint.com/jax-rs-annotations-example
 - https://github.com/swagger-api/swagger-core/wiki/Swagger-Core-JAX-RS-Project-Setup-1.5.X
+- https://www.baeldung.com/jax-rs-spec-and-implementations
 
 
 

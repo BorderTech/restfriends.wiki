@@ -1,4 +1,4 @@
-# Automated API Testing Guidelines
+# Automated API Testing Guidelines - DRAFT
 
 Below is a summary of how [REST Assured](http://rest-assured.io/), [SoapUI](https://www.soapui.org/) and [Postman](https://www.getpostman.com/) can be used for automated API testing.
 

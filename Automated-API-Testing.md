@@ -28,6 +28,141 @@ public void test_client_resource_returns_200_with_expected_id() {
 Refer to [Getting started](https://github.com/rest-assured/rest-assured/wiki/GettingStarted), [Usage Guide](https://github.com/rest-assured/rest-assured/wiki/Usage), [Rest Assured and Cucumber](https://www.baeldung.com/cucumber-rest-api-testing)
 
 ## SOAPUI
+[SoapUI](https://www.soapui.org/) is an API Testing Tool that provides the ability to do functional, load, security and compliance tests.
+
+`SOAPUI` is traditionally used via its desktop IDE. The IDE allows you to import a `swagger` file into a `Project` and then create specific `test suites` and `test steps`. The `SOAPUI` project file created by the IDE can be put under source control and used in automated testing. SOAPUI projects can be run via `ant` and `maven`.
+
+`SOAPUI` projects can also be created manually via java code. The manually generated project file can also be used in the IDE.
+
+`SOAPUI` does not play as nicely with `BDD` and `Cucumber` as `Rest Assured`. However, `SOAPUI` tests can still be used in the `glue` code for a `feature`.
+
+### Run SOAPUI via JUNIT
+
+A JUNIT runner can be used to run a SOAPUI project.
+
+```
+public class SoapUiIdeProjectApiTest {
+
+    @BeforeClass
+    public static void startTomcat() throws Exception {
+        // Launch LOCAL Test server
+        LdeLauncher.launchServer(false);
+    }
+
+    @Before
+    @After
+    public void cleanData() {
+        MockDataUtil.resetData();
+    }
+
+    @AfterClass
+    public static void closeTomcat() throws Exception {
+        LdeLauncher.stopServer();
+    }
+
+    @Test
+    public void runSoapProject() throws Exception {
+        // Check override
+        String baseUrl = Config.getInstance().getString("av.test.api.base.url", LdeLauncher.getProvider().getBaseUrl());
+        // Run SOAPUI project
+        SoapUITestCaseRunner runner = new SoapUITestCaseRunner();
+        runner.setProjectFile("SampleRestProject.xml");
+        runner.setEndpoint(baseUrl);
+        runner.setJUnitReport(true);
+        runner.setPrintReport(true);
+        runner.setOutputFolder("target/soapui");
+        runner.run();
+    }
+
+}
+```
+
+### Run SOAPUI via maven plugin
+
+A SOAPUI project file can be run via a maven plugin pointing to a particular end point.
+
+```
+<plugin>
+    <groupId>com.smartbear.soapui</groupId>
+    <artifactId>soapui-maven-plugin</artifactId>
+    <version>5.4.0</version>
+        <configuration>
+           <projectFile>${basedir}/SampleRestProject.xml</projectFile>
+        </configuration>
+        <executions>
+            <execution>
+                <id>SoapUI-Test</id>
+                <phase>integration-test</phase>
+                <goals>
+                    <goal>test</goal>
+                </goals>
+            </execution>
+       </executions>
+</plugin>
+```
+
+### Manually create SOAPUI Project
+
+Sample code on creating a SOPAUI project manually.
+
+```
+public class SoapUiManualProjectApiTest {
+
+    private static final String JSON_URL = "target/swagger-json/swagger.json";
+
+    @BeforeClass
+    public static void startTomcat() throws Exception {
+        // Launch LOCAL Test server
+        LdeLauncher.launchServer(false);
+        // Check override
+        String baseUrl = Config.getInstance().getString("av.test.api.base.url", LdeLauncher.getProvider().getBaseUrl());
+        // Setup SOAPUI Project
+        SoapUiUtil.initProject(baseUrl, JSON_URL);
+    }
+
+    @Before
+    @After
+    public void cleanData() {
+        MockDataUtil.resetData();
+    }
+
+    @AfterClass
+    public static void closeTomcat() throws Exception {
+        LdeLauncher.stopServer();
+        // Save SOAPUI project
+        SoapUiUtil.saveAsProject("target/AvRestProject.xml");
+        SoapUiUtil.resetProject();
+    }
+
+    @Test
+    public void sampleTest() throws Exception {
+
+        // Add Test case
+        WsdlTestCase testCase = SoapUiUtil.getOrCreateTestCase("Test Retrieve Application");
+
+        // Create Test Step
+        TestStepConfig testStepConfig = SoapUiUtil.createTestStep("retrieveApplication", "restTestStepOK");
+        RestTestRequestStep step = (RestTestRequestStep) testCase.addTestStep(testStepConfig);
+        // Set parameters
+        step.setPropertyValue("id", "Request33");
+
+        // Assertions
+        ValidHttpStatusCodesAssertion statusAssertion = (ValidHttpStatusCodesAssertion) step.addAssertion(ValidHttpStatusCodesAssertion.ID);
+        statusAssertion.setCodes("200");
+
+        // Run Test
+        SoapUiUtil.executeTestStep(testCase, step);
+
+        Assert.assertEquals("Assertions are Valid", Assertable.AssertionStatus.VALID, step.getAssertionStatus());
+
+        // Check response
+        RestTestRequest req = step.getTestRequest();
+        Application appl = SoapUiUtil.extractApplication(req.getResponse());
+        Assert.assertEquals("Valid ID", "Request33", appl.getApplicationId());
+    }
+
+}
+```
 
 ## Postman
 
@@ -55,6 +190,12 @@ TODO - Provide snippets of `maven` and `code samples`.
 - [Getting started](https://github.com/rest-assured/rest-assured/wiki/GettingStarted)
 - [Usage Guide](https://github.com/rest-assured/rest-assured/wiki/Usage)
 - [Rest Assured and Cucumber](https://www.baeldung.com/cucumber-rest-api-testing)
+
+### SOAPUI
+- [Getting started](https://www.soapui.org/soapui-101-beginners-guide-api-testing.html)
+- [Overview](https://smartbear.com/product/ready-api/soapui/overview/)
+- [SOAPUI and BDD](https://selenium-qa.com/2018/03/23/soapui-with-bdd-cucumber/)
+- [SOAPUI and junit](https://www.soapui.org/test-automation/junit/junit-integration.html)
 
 ### BDD, Cucumber, Serenity
 - https://cucumber.io/

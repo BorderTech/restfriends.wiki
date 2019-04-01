@@ -164,6 +164,75 @@ public class SoapUiManualProjectApiTest {
 ```
 
 ## Postman
+Similar to [SoapUI](https://www.soapui.org/), [Postman](https://www.getpostman.com/) is an IDE based API testing tool.
+
+It is very easy to use and generate tests for a REST API.
+
+Automated testing with Postman can be achieved by using [Newman](https://learning.getpostman.com/docs/postman/collection_runs/command_line_integration_with_newman/).Newman is a command line Collection Runner for Postman. It allows you to run and test a Postman Collection directly from the command line. It is built with extensibility in mind so that you can easily integrate it with your continuous integration servers and build systems.
+
+Newman runs on Node, therefore to include Newman in maven builds we need to make use of the frontend-maven-plugin.
+
+```
+            <plugin>
+                <groupId>com.github.eirslett</groupId>
+                <artifactId>frontend-maven-plugin</artifactId>
+                <version>1.6</version>
+                <!-- Install NODE and NPM -->
+                <executions>
+                    <execution>
+                        <id>install node and npm</id>
+                        <goals>
+                            <goal>install-node-and-npm</goal>
+                        </goals>
+                        <phase>generate-resources</phase>
+                        <configuration>
+                            <nodeVersion>${nodejs.version}</nodeVersion>
+                            <npmVersion>${npmjs.version}</npmVersion>
+                            <nodeDownloadRoot>${node.download.root}</nodeDownloadRoot>
+                            <npmDownloadRoot>${npm.download.root}</npmDownloadRoot>
+                            <npmRegistryURL>${npm.registry.url}</npmRegistryURL>
+                        </configuration>
+                    </execution>
+                    <!-- Install the NPM modules we need from package.json -->
+                    <execution>
+                        <id>npm install</id>
+                        <goals>
+                            <goal>npm</goal>
+                        </goals>
+                        <phase>generate-resources</phase>
+                        <configuration>
+                            <arguments>install</arguments>
+                            <npmRegistryURL>${npm.registry.url}</npmRegistryURL>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Run NEWMAN -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>1.6.0</version>
+                <executions>
+                    <!-- Run newman -->
+                    <execution>
+                        <id>newman-tests</id>
+                        <phase>integration-test</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <skip>false</skip>
+                            <executable>${nodejs.dir}/node</executable>
+                            <commandlineArgs>
+${basedir}/node_modules/newman/bin/newman.js run ${basedir}/src/test/resources/TEST.postman_collection.json -e
+${basedir}/src/test/resources/LOCALTEST.postman_environment.json
+-r junit --reporter-junit-export ${basedir}/target/test-results.xml --disable-unicode</commandlineArgs>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+```
 
 ## Java maven project and swagger
 Example project structure with API defined in a java module using `jax-rs` annotations:-

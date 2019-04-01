@@ -168,15 +168,49 @@ Similar to [SoapUI](https://www.soapui.org/), [Postman](https://www.getpostman.c
 
 It is very easy to use and generate tests for a REST API.
 
-Automated testing with Postman can be achieved by using [Newman](https://learning.getpostman.com/docs/postman/collection_runs/command_line_integration_with_newman/).Newman is a command line Collection Runner for Postman. It allows you to run and test a Postman Collection directly from the command line. It is built with extensibility in mind so that you can easily integrate it with your continuous integration servers and build systems.
+Automated testing with Postman can be achieved by using [Newman](https://learning.getpostman.com/docs/postman/collection_runs/command_line_integration_with_newman/). Newman is a command line Collection Runner for Postman. It allows you to run and test a Postman Collection directly from the command line. It is built with extensibility in mind so that you can easily integrate it with your continuous integration servers and build systems.
 
 Newman runs on Node, therefore to include Newman in maven builds we need to make use of the frontend-maven-plugin.
 
+When using Postman as the automated test tool, it is important the Postman collection and location files are maintained and updated in the project source. If testers use the Postman Ide and not update the project file under source control, then all the benefits of automated testing are lost.
+
+However, Postman does not have any support for Cucumber and Feature files.
+
+### Running Postman via Newman in Maven
+
+#### pom.xml
 ```
+<build>
+    <plugins>
+         ....
+            <!-- STOP and START Local REST Server -->
+            <plugin>
+                <groupId>com.github.bordertech.lde</groupId>
+                <artifactId>lde-exec-maven-plugin</artifactId>
+                <version>1.0.2</version>
+                <executions>
+                    <!-- START -->
+                    <execution>
+                        <id>start-lde</id>
+                        <goals>
+                            <goal>start</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>stop-lde</id>
+                        <goals>
+                            <goal>stop</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Install NODE, NPM and Newman -->
             <plugin>
                 <groupId>com.github.eirslett</groupId>
                 <artifactId>frontend-maven-plugin</artifactId>
                 <version>1.6</version>
+
                 <!-- Install NODE and NPM -->
                 <executions>
                     <execution>
@@ -193,6 +227,7 @@ Newman runs on Node, therefore to include Newman in maven builds we need to make
                             <npmRegistryURL>${npm.registry.url}</npmRegistryURL>
                         </configuration>
                     </execution>
+
                     <!-- Install the NPM modules we need from package.json -->
                     <execution>
                         <id>npm install</id>
@@ -232,6 +267,16 @@ ${basedir}/src/test/resources/LOCALTEST.postman_environment.json
                     </execution>
                 </executions>
             </plugin>
+```
+#### package.json to install Newman
+```
+{
+    "name": "test-av-api",
+    "version": "1.0.0",
+    "dependencies": {
+        "newman": "4.1.0"
+    }
+}
 ```
 
 ## Java maven project and swagger

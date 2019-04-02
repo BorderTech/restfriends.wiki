@@ -3,7 +3,7 @@
 Below is a summary of how [REST Assured](http://rest-assured.io/), [SoapUI](https://www.soapui.org/) and [Postman](https://www.getpostman.com/) can be used for automated API testing.
 
 ## Prerequisites
-Project API must have a [swagger.json](https://swagger.io/) definition. `Swagger` which is now known as `OpenAPI` is the industry standard for defining REST APIs.  Automated testing tools depend on APIs being defined in swagger to auto generate code. The `swagger.json` must be a project artifact or generated in the build from `jax-rs` annotated classes.
+Project API must have a [swagger.json](https://swagger.io/) definition. `Swagger` which is now known as `OpenAPI` is a leading specification for defining REST APIs.  Automated testing tools depend on APIs being defined in swagger to auto generate code. The `swagger.json` must be a project artifact or generated in the build from `jax-rs` annotated classes.
 
 ## Maven, junit and Automated testing
 
@@ -292,6 +292,13 @@ TODO - Provide snippets of `maven` and `code samples`.
 - https://swagger.io/
 - https://swagger.io/tools/open-source/getting-started/
 - https://www.openapis.org/
+- https://swagger.io/blog/api-strategy/difference-between-swagger-and-openapi/
+
+### API Tips
+- https://www.blazemeter.com/blog/five-reasons-you-should-use-openapi-swagger-for-your-apis
+- https://nordicapis.com/top-specification-formats-for-rest-apis/
+- https://www.nginx.com/blog/building-your-api-for-longevity-best-practices/
+- https://www.nginx.com/blog/deploying-nginx-plus-as-an-api-gateway-part-1/
 
 ### Automation Tools
 - http://rest-assured.io/

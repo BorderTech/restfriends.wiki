@@ -2,6 +2,8 @@
 
 Below is a summary of how [REST Assured](http://rest-assured.io/), [SoapUI](https://www.soapui.org/) and [Postman](https://www.getpostman.com/) can be used for automated API unit testing.
 
+A [sample API](https://github.com/BorderTech/restfriends-sample) is available demonstrating the testing tools and possible implementation styles.
+
 ## Prerequisites
 Project API must have a [swagger.json](https://swagger.io/) definition. The `Swagger` specification which is now known as `OpenAPI` is a leading specification for defining REST APIs.  Automated testing tools depend on APIs being defined in swagger to auto generate code. The `swagger.json` must be a project artifact or generated in the build. For example, in a java application a swagger file can be generated from `jax-rs` annotated classes.
 

@@ -7,7 +7,7 @@ A [sample API](https://github.com/BorderTech/restfriends-sample) is available de
 ## Prerequisites
 Project API must have a [swagger.json](https://swagger.io/) definition. The `Swagger` specification which is now known as `OpenAPI` is a leading specification for defining REST APIs.  Automated testing tools depend on APIs being defined in swagger to auto generate code. The `swagger.json` must be a project artifact or generated in the build. For example, in a java application a swagger file can be generated from `jax-rs` annotated classes.
 
-## Maven, junit and Automated testing
+## Maven, junit and Automated Testing
 
 API unit tests must be included in the automated build of an application. A typical API unit test would include the starting and stopping of a local instance of the application API. This local instance is then used as the endpoint for the API unit tests.
 

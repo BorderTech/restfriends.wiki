@@ -367,7 +367,7 @@ TODO - Provide snippets of `maven` and `code samples`.
 - https://github.com/swagger-api/swagger-core/wiki/Swagger-Core-JAX-RS-Project-Setup-1.5.X
 - https://www.baeldung.com/jax-rs-spec-and-implementations
 
-
-
-
-
+### Are you mocking me?
+- http://wiremock.org/
+- https://docs.pact.io/
+- https://site.mockito.org/

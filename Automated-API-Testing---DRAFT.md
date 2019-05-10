@@ -1,8 +1,16 @@
 # Automated API Unit Testing Guidelines - DRAFT
 
-Below is a summary of how [REST Assured](http://rest-assured.io/), [SoapUI](https://www.soapui.org/) and [Postman](https://www.getpostman.com/) can be used for automated API unit testing.
+Below is a summary of how [REST Assured](http://rest-assured.io/), [Zerocode](https://authorjapps.github.io/zerocode/), [SoapUI](https://www.soapui.org/) and [Postman](https://www.getpostman.com/) can be used for automated API unit testing.
 
 A [sample API](https://github.com/BorderTech/restfriends-sample) is available demonstrating the testing tools and possible implementation styles.
+
+## What should I use? (10 second answer)
+
+If you have Java developers and want to use Cucumber, then RestAssured is your winner. It has excellent BDD/Cucumber integration and even if you are not a strong Java developer, the RestAssured API is very easy to use.
+
+If you dont have Java developers, Zerocode would be the next choice. It is very easy to create and maintain tests, but does come at a cost as you cannot integrate with Cucumber. It is almost "zero" code, but you still need to code a junit runner.
+
+Postman and SOAPUI are excellent tools for quickly testing an API. However, as they are designed to be used via an IDE they are not as easy to use in CI/CD as other tools. They both have poor BDD support and no Cucumber support.
 
 ## Prerequisites
 Project API must have a [swagger.json](https://swagger.io/) definition. The `Swagger` specification is now known as `OpenAPI` and is a leading specification for defining REST APIs. The easiest way to not confuse `Swagger` and `OpenAPI` is to think of `Swagger` as being the tools to implement the `OpenAPI` specification.
@@ -55,6 +63,52 @@ Rest Assured is designed to integrate with BDD testing tools like Cucumber.
 Rest Assured plugins can be used to generate wrapper classes from the project's `swagger.json` file which simplifies even further invoking a REST service.
 
 Refer to [Getting started](https://github.com/rest-assured/rest-assured/wiki/GettingStarted), [Usage Guide](https://github.com/rest-assured/rest-assured/wiki/Usage), [Rest Assured and Cucumber](https://www.baeldung.com/cucumber-rest-api-testing)
+
+### PROs
+- Easy to use Java API that is designed for testing
+- BDD and Cucumber Support
+- Given, When, Then Syntax
+- Generate REST Client from swagger.json to make writing tests even easier
+
+### CONs
+- Requires Java skills
+
+## Zerocode
+[Zerocode](https://authorjapps.github.io/zerocode/) makes it easy to create and maintain automated tests with absolute minimum overhead for REST,SOAP, Kafka, DB services and more.
+
+It is a light-weight, simple and extensible open-source framework for writing test intentions in simple JSON format that facilitates both declarative configuration and automation. The framework manages the step-chaining, request payload handling and response assertions at the same time, same place using JSON Path.
+
+'''
+{
+	"scenarioName": "Retrieve Application OK",
+	"steps": [
+		{
+			"name": "get_app",
+			"url": "/api/v1/app/123",
+			"operation": "GET",
+			"request": {
+			},
+			"assertions": {
+				"status": 200,
+				"body": {
+					"data": {
+						"applicationId": "123"
+					}
+				}
+			}
+		}
+	]
+}
+'''
+
+### PRO
+- No coding. Declarative testing
+- BDD Support
+- Includes Kafka support
+
+### CON
+- No Cucumber support
+- Does require a junit runner to be coded
 
 ## SoapUI
 [SoapUI](https://www.soapui.org/) is an API Testing Tool that provides the ability to do functional, load, security and compliance tests.
@@ -166,6 +220,16 @@ public class SoapUiManualProjectApiTest {
 
 }
 ```
+### PRO
+- IDE support
+- CI/CD support via maven plugin
+- Can be used by non developers
+
+### CON
+- Poor BDD and Cucumber support if tests manually coded
+- Complex API when coding via JAVA API
+- SOAPUI java dependencies are in their own repro instead of maven central
+- Designed to be used in IDE, so not as easy to use in CI/CD
 
 ## Postman
 Similar to [SoapUI](https://www.soapui.org/), [Postman](https://www.getpostman.com/) is an IDE based API testing tool.
@@ -282,6 +346,15 @@ ${basedir}/src/test/resources/LOCALTEST.postman_environment.json
     }
 }
 ```
+### PRO
+- Easy to use IDE
+- Quickly create tests
+- Jenkins CI/CD support via Newman
+
+### CON
+- Poor BDD support
+- No Cucumber support
+- Designed to be used in IDE, so not as easy to use in CI/CD
 
 ## Java maven project and swagger
 Example project structure with API defined in a java module using `jax-rs` annotations:-
@@ -301,6 +374,7 @@ TODO - Provide snippets of `maven` and `code samples`.
 
 ### Automation Tools
 - http://rest-assured.io/
+- https://authorjapps.github.io/zerocode/
 - https://www.soapui.org/
 - https://www.getpostman.com/
 - https://junit.org/junit5/
@@ -309,6 +383,12 @@ TODO - Provide snippets of `maven` and `code samples`.
 - [Getting started](https://github.com/rest-assured/rest-assured/wiki/GettingStarted)
 - [Usage Guide](https://github.com/rest-assured/rest-assured/wiki/Usage)
 - [Rest Assured and Cucumber](https://www.baeldung.com/cucumber-rest-api-testing)
+
+### Zerocode
+- [Home site](https://authorjapps.github.io/zerocode/)
+- [wiki](https://github.com/authorjapps/zerocode/wiki)
+- [Zerocode testing](https://github.com/authorjapps/zerocode/wiki/What-is-Zerocode-testing)
+- [Kafka support](https://github.com/authorjapps/zerocode/wiki/Kafka-Testing-Introduction)
 
 ### SOAPUI
 - [SOAPUI and junit](https://www.soapui.org/test-automation/junit/junit-integration.html)

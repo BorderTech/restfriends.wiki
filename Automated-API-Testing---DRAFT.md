@@ -1,5 +1,19 @@
 # Automated API Unit Testing Guidelines - DRAFT
 
+## TOC
+  * [Overview](#overview)
+  * [What should I use? (10 second answer)](#what-should-i-use---10-second-answer-)
+  * [Prerequisites](#prerequisites)
+  * [Maven, junit and Automated Testing](#maven--junit-and-automated-testing)
+  * [Rest Assured](#rest-assured)
+  * [Zerocode](#zerocode)
+  * [SoapUI](#soapui)
+  * [Postman](#postman)
+  * [Java maven project and swagger](#java-maven-project-and-swagger)
+  * [References](#references)
+
+## Overview
+
 Below is a summary of how [REST Assured](http://rest-assured.io/), [Zerocode](https://authorjapps.github.io/zerocode/), [SoapUI](https://www.soapui.org/) and [Postman](https://www.getpostman.com/) can be used for automated API unit testing.
 
 A [sample API](https://github.com/BorderTech/restfriends-sample) is available demonstrating the testing tools and possible implementation styles.

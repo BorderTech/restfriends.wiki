@@ -8,7 +8,7 @@ A [sample API](https://github.com/BorderTech/restfriends-sample) is available de
 
 If you have Java developers and want to use Cucumber, then RestAssured is your winner. It has excellent BDD/Cucumber integration and even if you are not a strong Java developer, the RestAssured API is very easy to use.
 
-If you dont have Java developers, Zerocode would be the next choice. It is very easy to create and maintain tests, but does come at a cost as you cannot integrate with Cucumber. It is almost "zero" code, but you still need to code a junit runner.
+If you dont have Java developers, Zerocode would be the next choice. Declarative tests are very easy to create and maintain, but does come at a cost as you cannot integrate with Cucumber. It is almost "zero" code, but you still need to code a junit runner.
 
 Postman and SOAPUI are excellent tools for quickly testing an API. However, as they are designed to be used via an IDE they are not as easy to use in CI/CD as other tools. They both have poor BDD support and no Cucumber support.
 
@@ -47,6 +47,7 @@ public class ApiProjectTests {
 [REST Assured](http://rest-assured.io/) is a Java Domain Specific Language API for simplifying testing of RESTful web services. REST Assured API can be used to invoke REST web services and match response content to test them.
 
 You can easily use REST Assured to validate the response:
+
 ```
 @Test
 public void test_client_resource_returns_200_with_expected_id() {
@@ -78,7 +79,7 @@ Refer to [Getting started](https://github.com/rest-assured/rest-assured/wiki/Get
 
 It is a light-weight, simple and extensible open-source framework for writing test intentions in simple JSON format that facilitates both declarative configuration and automation. The framework manages the step-chaining, request payload handling and response assertions at the same time, same place using JSON Path.
 
-'''
+```
 {
 	"scenarioName": "Retrieve Application OK",
 	"steps": [
@@ -99,10 +100,10 @@ It is a light-weight, simple and extensible open-source framework for writing te
 		}
 	]
 }
-'''
+```
 
 ### PRO
-- No coding. Declarative testing
+- Declarative testing (ie no coding)
 - BDD Support
 - Includes Kafka support
 

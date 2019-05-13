@@ -20,11 +20,13 @@ A [sample API](https://github.com/BorderTech/restfriends-sample) is available de
 
 ## What should I use? (10 second answer)
 
-If you have Java developers and want to use Cucumber, then RestAssured is your winner. It has excellent BDD/Cucumber integration and even if you are not a strong Java developer, the RestAssured API is easy to use.
+There are many API testing tools to choose from. There is no one perfect tool and every project and development team have different needs, but here is a simple guide to which one might suit your needs:-
 
-If you dont have Java developers, Zerocode would be the next choice. It has declarative tests (ie no coding) which are easy to create and maintain, but does come at a cost as you cannot integrate with Cucumber. It is almost "zero" code, but you still need to code a junit runner.
+- If you have Java developers and/or want to use Cucumber, then RestAssured is your winner. It has excellent BDD/Cucumber integration and even if you are not a strong Java developer, the RestAssured API is easy to use.
 
-Postman and SOAPUI are excellent tools for quickly testing an API. However, as they are designed to be used via an IDE they are not as easy to use in CI/CD as other tools. They both have poor BDD support and no Cucumber support.
+- If you dont have Java developers, Zerocode would be the next choice. It has declarative tests (ie no coding) which are easy to create and maintain, but does come at a cost as you cannot integrate with Cucumber. It is almost "zero" code, but you still need to code a junit runner.
+
+- Postman and SOAPUI are excellent tools for quickly testing an API. However, as they are designed to be used via an IDE they are not as easy to use in CI/CD as other tools. They both have poor BDD support and no Cucumber support.
 
 ## Prerequisites
 Project API must have a [swagger.json](https://swagger.io/) definition. The `Swagger` specification is now known as `OpenAPI` and is a leading specification for defining REST APIs. The easiest way to not confuse `Swagger` and `OpenAPI` is to think of `Swagger` as being the tools to implement the `OpenAPI` specification.

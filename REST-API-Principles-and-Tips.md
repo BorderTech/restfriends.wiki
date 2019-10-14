@@ -1,4 +1,4 @@
-## REST API Principles and Tips
+## Developing a REST API people want to use
 
 Some guiding principles and tips for a REST API people want to use:
 
@@ -16,6 +16,7 @@ Some guiding principles and tips for a REST API people want to use:
   - Success: {“meta” : {}, “data” : {} }
 - Version your API (eg v1/users)
 - Define your API via Swagger
+- Be consistent
 
 ## Interesting links
 ### API Tips

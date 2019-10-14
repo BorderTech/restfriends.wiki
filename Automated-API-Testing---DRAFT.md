@@ -439,24 +439,6 @@ TODO - Provide snippets of `maven` and `code samples`.
 - https://martinfowler.com/articles/enterpriseREST.html
 - https://martinfowler.com/articles/mocksArentStubs.html
 
-### API Tips
-- https://www.blazemeter.com/blog/five-reasons-you-should-use-openapi-swagger-for-your-apis
-- https://nordicapis.com/top-specification-formats-for-rest-apis/
-- https://www.nginx.com/blog/building-your-api-for-longevity-best-practices/
-- https://www.nginx.com/blog/deploying-nginx-plus-as-an-api-gateway-part-1/
-- https://jeffknupp.com/blog/2014/06/03/why-i-hate-hateoas/
-- https://dzone.com/articles/lets-compare-jax-rs-vs-spring-for-rest-endpoints
-
-### APIs Best Practice
-- https://blog.mwaysolutions.com/2014/06/05/10-best-practices-for-better-restful-api/
-- https://medium.com/hashmapinc/rest-good-practices-for-api-design-881439796dc9
-- https://docs.microsoft.com/en-us/azure/architecture/best-practices/api-design
-- https://github.com/katopz/best-practices/blob/master/best-practices-for-building-a-microservice-architecture.md
-- https://swagger.io/blog/api-design/api-design-best-practices/
-- https://swagger.io/blog/api-documentation/best-practices-in-api-documentation/
-- https://swagger.io/resources/articles/best-practices-in-api-governance/
-- https://martinfowler.com/articles/richardsonMaturityModel.html
-
 ### jax-rs
 - https://dzone.com/articles/an-introduction-to-jax-rs-annotations-part-1
 - https://examples.javacodegeeks.com/enterprise-java/rest/jax-rs-annotations-explained/
